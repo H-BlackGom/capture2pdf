@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flipcraft"
+version = "0.1.0"
+description = "macOS screen-region capture to searchable PDF CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "img2pdf>=0.5",
+  "mss>=9",
+  "Pillow>=10",
+  "pynput>=1.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+flipcraft = "flipcraft:main"
+pagerip = "flipcraft:main"
+
+[tool.setuptools]
+py-modules = ["flipcraft"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
